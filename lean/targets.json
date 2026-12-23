@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-005806-565E-ShentuSuperpolynomialSubsetCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c90eaf70ea27f1209b5db72f24d73a3af7155877a2aab447a9a980b28f69d63f",
+      "source": {
+        "revision": "096b81d75fdb7c33a01c860ef3998dcd7ac22705",
+        "path": "README.md",
+        "sha256": "fdf45c3718be6bbd8f128261a0d78ea9478698e3bd57807ee82bb4514603d6ae",
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 13, final conjecture on growth beyond powers, with the rule in lines 5 and 6",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is it true that for every fixed real $d>0$, $\\lim_{n\\to\\infty}a(n)/n^d=+\\infty$?",
+          "title": "Does Shentu's subset counting sequence outgrow every power?",
+          "value": "This asks for eventual growth beyond every fixed power, even when the exponent is arbitrarily large."
+        },
+        "zh": {
+          "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。是否对每个固定实数 $d>0$ 都有 $\\lim_{n\\to\\infty}a(n)/n^d=+\\infty$？",
+          "title": "Shentu 的子集计数序列能否超过下标的任意固定次幂",
+          "value": "这一猜想要求数列最终超过任意固定次幂的任意固定倍数，即使指数取得很大也一样。"
+        }
+      }
+    }
+  }
 }
