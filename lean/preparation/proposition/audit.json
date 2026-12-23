@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第三项直接返回三，第四项用前三项的权重计数并得到一。",
+      "clause": "seed",
+      "conclusion": "新下标一、二、三分别返回一、二、三，下一步才进入子集计数。",
+      "definitions": "shentu 取长度为 n 的前缀在位置 n 的值，参数三固定初值个数。",
+      "dependencies": "自然数递归通过 old 保留前一步所有已经写入的下标。",
+      "hypotheses": "初值分支须满足新下标不超过三。零下标只留在内部递归当中。",
+      "nonvacuity": "第一个前缀从空状态写入一，因此初值定义确实产生公开数列。",
+      "quantifiers": "初值只量化正整数下标一至三。三是新下标受初值分支覆盖的最后一个数。",
+      "scope_and_credit": "这一初值选自固定版本第五行。第七行的另外两种初值分别审阅。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空前缀的内部值零不会被选入。第一步写入一，第四步离开初值分支。",
+      "clause": "initial",
+      "conclusion": "该分支把下标本身写成权重，所以前三项是公示的三个整数。",
+      "definitions": "seed 为预先规定初值的最后一个正下标，在这六个目标中固定为三。",
+      "dependencies": "定义依赖 Nat.rec 的前一步函数，不依赖数值表中的任何猜测。",
+      "hypotheses": "只有查询位置等于新下标时才读初值分支，其他位置读取旧前缀。",
+      "nonvacuity": "以 seed 等于三取第三步，位置二仍等于二，位置三新增为三。",
+      "quantifiers": "前缀由长度参数递归，条件 下一下标 不超过 seed 仅限制新写入位置。",
+      "scope_and_credit": "这一分支对应固定版本第五行的初始条件，源作者的权重规则保持原样。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项的可选下标为一至三。当前下标四及以后的下标都不可选。",
+      "clause": "subset",
+      "conclusion": "幂集和原文的下标选择逐一对应，空集也在对应之内。",
+      "definitions": "range n 的元素零到 前一下标，经 j 加一对应原文的一到 n。",
+      "dependencies": "Finset.range、powerset 和平移 j 加一给出所需的有限集对应。",
+      "hypotheses": "每个下标在 Finset 中至多出现一次。使用计数分支时 下一下标 至少为四。",
+      "nonvacuity": "第四项确有一个集合，即一和三组成的集合，其权重总和为四。",
+      "quantifiers": "写入新的正下标 下一下标 时，幂集覆盖 range n 的全部有限下标子集。",
+      "scope_and_credit": "原文第五至六行明确选择下标。该形式化保留这一限定和原文的差异说明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集的和为零，在递归阶段不满足大于等于四的目标。",
+      "clause": "sum",
+      "conclusion": "只有总和精确等于新下标的集合进入计数，因而满足原始递归条件。",
+      "definitions": "old (j+1) 是按原文从一开始编号的、此前已经写入的权重。",
+      "dependencies": "求和用旧前缀，故不会依赖正在定义的同一项，也不会访问未来项。",
+      "hypotheses": "滤器要求自然数总和等于正在生成的正下标 下一下标。",
+      "nonvacuity": "第五项中下标二和三的权重二加三等于五，确实通过筛选。",
+      "quantifiers": "求和变量 j 遍历任意一个已选的有限下标集合，外层遍历所有此类集合。",
+      "scope_and_credit": "等式直接对应固定版本第五行。求和值相同的不同集合仍分别计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项通过筛选的仅为下标一和三的集合，因此基数为一。",
+      "clause": "count",
+      "conclusion": "所得自然数正是该下标处的子集数，并由递归写入这一位置。",
+      "definitions": "card 是筛选后的有限下标集合的基数，数的是满足条件的集合。",
+      "dependencies": "Finset.filter 保留满足等式的元素，随后 Finset.card 计数。",
+      "hypotheses": "每个计入的集合已经通过当步总和等于当前下标的筛选。",
+      "nonvacuity": "第五项有两组不同下标集合通过筛选，给出可直接检查的基数二。",
+      "quantifiers": "正下标四及以上每一步对整个有限幂集筛选并计数，范围无额外上限。",
+      "scope_and_credit": "固定版本第五至六行的计数针对位置。两个同重的集合不合并。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四步还不能选下标四。第五步可以把下标一和四同时选入。",
+      "clause": "distinct",
+      "conclusion": "下标一和四在第五步之前都具权重一，仍是互不相同的可选位置。",
+      "definitions": "幂集的元素是下标集合。old 到权重的求值在选择完成后才发生。",
+      "dependencies": "依据幂集中的下标身份和递归保持旧权重两点，无需对相同数值特殊处理。",
+      "hypotheses": "单次选择限于此前下标且每个位置至多一次，不要求权重互异。",
+      "nonvacuity": "第五步的集合一、三、四把两个权重一同时计入，确实得到五。",
+      "quantifiers": "任意两个不同正下标都代表两个独立的选择，即使相应权重相等。",
+      "scope_and_credit": "这是固定版本第六行对可无限重复使用旧项的另一数列所作的区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 本身计入尾部。若阈值很小也可以取正起点；约束不把指数零并入命题。",
+      "clause": "real",
+      "conclusion": "尾部严格超过任意阈值等价于 当前项 除以 n 的 d 次幂趋于正无穷。",
+      "definitions": "实数幂以正整数 n 嵌入实数为底。当前项 同样嵌入实数，与 B 乘以 n 的 d 次幂比较。",
+      "dependencies": "分母严格为正，故交叉相乘既保持原不等式也可逆；正整数起点可以由任意起点增至一。",
+      "hypotheses": "只要求 d 为正。用 N 至少为一确保尾部每个 n 都有正底数和严格为正的分母。",
+      "nonvacuity": "例如 d 等于一、n 等于八时幂为八、第null项 为十。有限代入没有决定全体阈值。",
+      "quantifiers": "每个实数指数 d 大于零且固定后，对任意实数阈值 B 允许另选正整数起点 N。",
+      "scope_and_credit": "固定版本第十三行的增长猜想覆盖每个固定正实指数，三个对数近似只是背景数据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 本身计入尾部。若阈值很小也可以取正起点；约束不把指数零并入命题。",
+      "clause": "limit",
+      "conclusion": "尾部严格超过任意阈值等价于 当前项 除以 n 的 d 次幂趋于正无穷。",
+      "definitions": "实数幂以正整数 n 嵌入实数为底。当前项 同样嵌入实数，与 B 乘以 n 的 d 次幂比较。",
+      "dependencies": "分母严格为正，故交叉相乘既保持原不等式也可逆；正整数起点可以由任意起点增至一。",
+      "hypotheses": "只要求 d 为正。用 N 至少为一确保尾部每个 n 都有正底数和严格为正的分母。",
+      "nonvacuity": "例如 d 等于一、n 等于八时幂为八、第null项 为十。有限代入没有决定全体阈值。",
+      "quantifiers": "每个实数指数 d 大于零且固定后，对任意实数阈值 B 允许另选正整数起点 N。",
+      "scope_and_credit": "固定版本第十三行的增长猜想覆盖每个固定正实指数，三个对数近似只是背景数据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 本身计入尾部。若阈值很小也可以取正起点；约束不把指数零并入命题。",
+      "clause": "tail",
+      "conclusion": "尾部严格超过任意阈值等价于 当前项 除以 n 的 d 次幂趋于正无穷。",
+      "definitions": "实数幂以正整数 n 嵌入实数为底。当前项 同样嵌入实数，与 B 乘以 n 的 d 次幂比较。",
+      "dependencies": "分母严格为正，故交叉相乘既保持原不等式也可逆；正整数起点可以由任意起点增至一。",
+      "hypotheses": "只要求 d 为正。用 N 至少为一确保尾部每个 n 都有正底数和严格为正的分母。",
+      "nonvacuity": "例如 d 等于一、n 等于八时幂为八、第null项 为十。有限代入没有决定全体阈值。",
+      "quantifiers": "每个实数指数 d 大于零且固定后，对任意实数阈值 B 允许另选正整数起点 N。",
+      "scope_and_credit": "固定版本第十三行的增长猜想覆盖每个固定正实指数，三个对数近似只是背景数据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9c6234378737989804ffcbeb8edd096eb1cb8b96009d60e87a5e4116e809c0a",
+  "repository": "lean4human/L4H-20261223-005806-565E-ShentuSuperpolynomialSubsetCounts",
+  "reviewer_operation": "site-review-6O8UlxybMXwG78X9cppqwLBlFIaarXHLU3O56ZO4Yvg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "先逐条核对三项初值、下标幂集、权重和和基数，再对照冻结文本及双语发布中的完整断言。原文、量词、Lean 自然数或实数边界以及依赖均按下面的各子句核对。对固定正实数指数，任给实数阈值并在其后全部超越，正是趋于正无穷。因 n 至少为一，分母严格为正，所以 Lean 的交叉相乘与原文双向等价。",
+  "source_digest": "fdf45c3718be6bbd8f128261a0d78ea9478698e3bd57807ee82bb4514603d6ae",
+  "target_id": "proposition"
+}
