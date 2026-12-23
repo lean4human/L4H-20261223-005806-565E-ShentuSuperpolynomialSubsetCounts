@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c90eaf70ea27f1209b5db72f24d73a3af7155877a2aab447a9a980b28f69d63f",
-      "source": {
-        "revision": "096b81d75fdb7c33a01c860ef3998dcd7ac22705",
-        "path": "README.md",
-        "sha256": "fdf45c3718be6bbd8f128261a0d78ea9478698e3bd57807ee82bb4514603d6ae",
-        "authors": [
-          "Buyun Shentu"
-        ],
-        "locator": "OEIS A400093, revision eleven, line 13, final conjecture on growth beyond powers, with the rule in lines 5 and 6",
-        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is it true that for every fixed real $d>0$, $\\lim_{n\\to\\infty}a(n)/n^d=+\\infty$?",
@@ -35,7 +23,43 @@
           "title": "Shentu 的子集计数序列能否超过下标的任意固定次幂",
           "value": "这一猜想要求数列最终超过任意固定次幂的任意固定倍数，即使指数取得很大也一样。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The threshold and exponent are fixed before the starting index is chosen. Positive indices make the real power positive, so multiplication clears the denominator. A subsequence alone does not suffice.",
+        "correspondence": {
+          "conclusion": "For every fixed positive exponent, the quotient eventually exceeds each real threshold for all subsequent indices.",
+          "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. The threshold and exponent are fixed before the starting index is chosen. Positive indices make the real power positive, so multiplication clears the denominator. A subsequence alone does not suffice.",
+          "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+          "hypotheses": "No extra growth assumptions.",
+          "reviewer": "site-review-6O8UlxybMXwG78X9cppqwLBlFIaarXHLU3O56ZO4Yvg",
+          "scope": "The threshold and exponent are fixed before the starting index is chosen. Positive indices make the real power positive, so multiplication clears the denominator. A subsequence alone does not suffice.",
+          "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Is it true that for every fixed real $d>0$, $\\lim_{n\\to\\infty}a(n)/n^d=+\\infty$?"
+        },
+        "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+        "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+        "evidence": {
+          "audit_sha256": "dbea01c2bdca88c40731b64288ed822387860486eb4a21cd172d4b989c60aaba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9c6234378737989804ffcbeb8edd096eb1cb8b96009d60e87a5e4116e809c0a"
+        },
+        "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+        "preparer": "site-publication-096b81d75fdb7c33a01c860ef3998dcd7ac22705",
+        "reviewer": "site-review-6O8UlxybMXwG78X9cppqwLBlFIaarXHLU3O56ZO4Yvg",
+        "source_sha256": "fdf45c3718be6bbd8f128261a0d78ea9478698e3bd57807ee82bb4514603d6ae",
+        "target_digest": "c90eaf70ea27f1209b5db72f24d73a3af7155877a2aab447a9a980b28f69d63f"
+      },
+      "source": {
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 13, final conjecture on growth beyond powers, with the rule in lines 5 and 6",
+        "path": "README.md",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+        "revision": "096b81d75fdb7c33a01c860ef3998dcd7ac22705",
+        "sha256": "fdf45c3718be6bbd8f128261a0d78ea9478698e3bd57807ee82bb4514603d6ae"
+      },
+      "state": "ready",
+      "target_digest": "c90eaf70ea27f1209b5db72f24d73a3af7155877a2aab447a9a980b28f69d63f"
     }
   }
 }
